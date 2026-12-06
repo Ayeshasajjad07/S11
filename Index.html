@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#faf6f0">
+
+    <title>Glowé Beauty | Beauty & Skincare</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement">
+        A little glow goes a long way
+        <span>✦</span>
+        Thoughtful beauty for every day
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <a href="#home" class="logo">
+            glowé
+            <span>BEAUTY</span>
+        </a>
+
+        <button class="bag-button" id="cartButton">
+            Bag
+            <span id="cartCount">0</span>
+        </button>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation"
+            aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#products">Collection</a>
+            <a href="#about">About</a>
+
+            <button class="mobile-bag" id="mobileCartButton">
+                Shopping Bag
+                (<span id="mobileCartCount">0</span>)
+            </button>
+        </nav>
+
+    </header>
+
+
+    <!-- HOME PAGE -->
+    <main id="home">
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    YOUR DAILY DOSE OF GLOW
+                </span>
+
+                <h1>
+                    Beauty that feels
+                    <em>like you.</em>
+                </h1>
+
+                <p>
+                    Thoughtful skincare and feel-good makeup
+                    for the moments that make you, you.
+                </p>
+
+                <a href="#products" class="hero-button">
+                    Explore the collection
+                    <span>↗</span>
+                </a>
+
+                <div class="hero-note">
+                    ✦ Simple rituals. Beautiful results.
+                </div>
+
+            </div>
+
+            <div class="hero-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=900"
+                    alt="Glowé Beauty Collection">
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCT SECTION -->
+        <section class="products-section" id="products">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">
+                    THE GLOW COLLECTION
+                </span>
+
+                <h2>Find your beauty ritual.</h2>
+
+                <p>
+                    Discover products made for your everyday glow.
+                </p>
+
+            </div>
+
+
+            <!-- SEARCH -->
+            <div class="shop-tools">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search beauty products..."
+                    aria-label="Search products">
+
+                <!-- FILTER BUTTONS -->
+                <div class="filters">
+
+                    <button class="filter-btn active"
+                        data-filter="all">
+                        All
+                    </button>
+
+                    <button class="filter-btn"
+                        data-filter="Skincare">
+                        Skincare
+                    </button>
+
+                    <button class="filter-btn"
+                        data-filter="Makeup">
+                        Makeup
+                    </button>
+
+                    <button class="filter-btn"
+                        data-filter="Fragrance">
+                        Fragrance
+                    </button>
+
+                    <button class="filter-btn"
+                        data-filter="Accessories">
+                        Accessories
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCTS WILL APPEAR HERE -->
+            <div
+                class="product-grid"
+                id="productGrid">
+            </div>
+
+
+            <!-- NO PRODUCTS MESSAGE -->
+            <p
+                class="empty-message"
+                id="emptyMessage"
+                hidden>
+                No products found. Try another search.
+            </p>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section" id="about">
+
+            <span class="eyebrow">
+                A LITTLE MORE ABOUT US
+            </span>
+
+            <h2>Beauty is a feeling.</h2>
+
+            <p>
+                At Glowé Beauty, we believe in simple beauty
+                rituals, thoughtful products and everyday confidence.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- PRODUCT DETAILS PAGE -->
+    <section
+        class="details-page"
+        id="detailsPage"
+        hidden>
+
+        <button
+            class="back-button"
+            id="detailsBack">
+            ← Back to Collection
+        </button>
+
+        <div class="details-layout">
+
+            <div class="details-image">
+
+                <img
+                    id="detailsImage"
+                    src=""
+                    alt="Product Image">
+
+            </div>
+
+            <div class="details-content">
+
+                <span
+                    class="eyebrow"
+                    id="detailsCategory">
+                </span>
+
+                <h1 id="detailsName"></h1>
+
+                <h2
+                    class="details-price"
+                    id="detailsPrice">
+                </h2>
+
+                <p id="detailsDescription"></p>
+
+                <div class="details-meta">
+
+                    <p>Quality: Premium</p>
+
+                    <p>Collection: Glowé Beauty</p>
+
+                </div>
+
+                <button
+                    class="primary-button"
+                    id="detailsAdd">
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SHOPPING CART PAGE -->
+    <section
+        class="cart-page"
+        id="cartPage"
+        hidden>
+
+        <div class="cart-heading">
+
+            <button
+                class="back-button"
+                id="cartBack">
+                ← Continue Shopping
+            </button>
+
+            <span class="eyebrow">
+                YOUR BEAUTY SELECTION
+            </span>
+
+            <h1>My Shopping Bag</h1>
+
+            <p id="cartProductCount">
+                0 items in your bag
+            </p>
+
+        </div>
+
+
+        <!-- CART PRODUCTS -->
+        <div class="cart-layout">
+
+            <div
+                class="cart-list"
+                id="cartItems">
+            </div>
+
+
+            <!-- ORDER SUMMARY -->
+            <div class="cart-summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+
+                    <span>Total Items</span>
+
+                    <strong id="summaryQuantity">0</strong>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Subtotal</span>
+
+                    <strong id="cartSubtotal">$0.00</strong>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Delivery</span>
+
+                    <strong>At checkout</strong>
+
+                </div>
+
+                <div class="summary-total">
+
+                    <span>Grand Total</span>
+
+                    <strong id="cartTotal">$0.00</strong>
+
+                </div>
+
+                <button
+                    class="primary-button checkout-button"
+                    id="checkoutButton">
+                    Proceed to Checkout
+                </button>
+
+                <p class="secure-note">
+                    Thank you for shopping with Glowé Beauty.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- EMPTY CART -->
+        <div
+            class="empty-cart"
+            id="cartEmpty"
+            hidden>
+
+            <h2>
+                Your bag is waiting for a little glow.
+            </h2>
+
+            <p>
+                You haven't added any products yet.
+            </p>
+
+            <button
+                class="primary-button"
+                id="emptyShopButton">
+                Explore Products
+            </button>
+
+        </div>
+
+
+        <!-- CHECKOUT FORM -->
+        <div
+            class="checkout-form"
+            id="checkoutForm"
+            hidden>
+
+            <h2>Customer Details</h2>
+
+            <form id="orderForm">
+
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Full Name"
+                    required>
+
+                <input
+                    type="tel"
+                    id="customerPhone"
+                    placeholder="Phone Number"
+                    required>
+
+                <textarea
+                    id="customerAddress"
+                    placeholder="Delivery Address"
+                    required>
+                </textarea>
+
+                <button
+                    type="submit"
+                    class="primary-button">
+                    Place Order
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- NOTIFICATION -->
+    <div
+        class="toast"
+        id="toast"
+        role="status">
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <a href="#home" class="logo">
+            glowé
+            <span>BEAUTY</span>
+        </a>
+
+        <p>Beauty that feels like you.</p>
+
+        <p>
+            © 2026 Glowé Beauty. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
